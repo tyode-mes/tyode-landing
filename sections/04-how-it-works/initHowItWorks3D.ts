@@ -114,14 +114,16 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
   const tags = new Map(Array.from(sec.querySelectorAll<HTMLElement>("[data-tag]")).map((t) => [t.dataset.tag!, t]));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const N = CAPTIONS_N;
+  let ready = false; // shaders prepared (see prewarm)
 
   scroll.style.height = N * 58 + 100 + "vh";
 
   /* ---------- renderer, scene, camera ---------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 900 ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.debug.checkShaderErrors = false; // the check makes the page wait for each shader to finish
   renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
@@ -196,7 +198,6 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
   let stage = -1, local = 0, raf = 0, running = false, last = performance.now(), spinA = 0;
   let mx = 0, my = 0, smx = 0, smy = 0;
   let scrollTop = 0, scrollHeight = 1, stageW = 1, stageH = 1, fit = 1;
-  let lastPStr = "";
   const lastSegF = new Array<string>(N).fill("");
   const tagWidths = new Map<string, number>();
   const tagFlip = new Map<string, boolean>();
@@ -347,12 +348,6 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
       segs[k].classList.toggle("on", k === stage);
     }
 
-    const pStr = p.toFixed(4);
-    if (pStr !== lastPStr) {
-      lastPStr = pStr;
-      sec.style.setProperty("--p", pStr);
-    }
-
     if (stage === 3) tgt.explode = 1 - THREE.MathUtils.smoothstep(local, 0.1, 0.85);
     tgt.scan = stage === 5 ? THREE.MathUtils.lerp(-0.62, 0.62, THREE.MathUtils.smoothstep(local, 0.05, 0.9)) : -1;
   }
@@ -431,7 +426,7 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
     tmpCamBack.set(0, 0, -1).applyQuaternion(camera.quaternion);
     glow.position.copy(root.position).addScaledVector(tmpCamBack, 3);
 
-    renderer.render(scene, camera);
+    if (ready) renderer.render(scene, camera);
     placeTags();
   }
 
@@ -468,6 +463,19 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
   measure();
   setStage(0);
 
+  /* Prepare the shaders in the background while the visitor is still at the top of the page, so the tyre
+     never stalls the scroll. The rubber and band fade in and out, and a see-through material needs a
+     different shader from a solid one, so both versions are made here. */
+  const fading: THREE.Material[] = [mats.base, mats.cush, mats.tread, bandMat];
+  const compileAs = (transparent: boolean) => {
+    fading.forEach((m) => { m.transparent = transparent; m.needsUpdate = true; });
+    return renderer.compileAsync(scene, camera);
+  };
+  const prewarm = compileAs(true)
+    .then(() => compileAs(false))
+    .catch(() => {}) // not fatal: they are then made on first draw
+    .then(() => { ready = true; });
+
   const unsubResize = scrollBus.onResize(measure);
   const unsubScroll = scrollBus.subscribe((s) => syncFromScroll(s.y, s.vh));
   window.addEventListener("pointermove", onPointer, { passive: true });
@@ -483,13 +491,16 @@ export function initHowItWorks3D(sec: HTMLElement): () => void {
     document.removeEventListener("visibilitychange", onVisibility);
     goButtons.forEach((b) => b.removeEventListener("click", onGo));
     introIO.disconnect();
-    scene.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.geometry) m.geometry.dispose();
-      const mat = m.material as THREE.Material | THREE.Material[] | undefined;
-      if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose();
+    // once the background shader work has finished, so it never touches something already thrown away
+    prewarm.then(() => {
+      scene.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (m.geometry) m.geometry.dispose();
+        const mat = m.material as THREE.Material | THREE.Material[] | undefined;
+        if (Array.isArray(mat)) mat.forEach((x) => x.dispose()); else mat?.dispose();
+      });
+      idTex.dispose(); shadowTex.dispose(); glowTex.dispose(); envRT.dispose(); pmrem.dispose(); renderer.dispose();
     });
-    idTex.dispose(); shadowTex.dispose(); glowTex.dispose(); envRT.dispose(); pmrem.dispose(); renderer.dispose();
     scroll.style.height = "";
   };
 }

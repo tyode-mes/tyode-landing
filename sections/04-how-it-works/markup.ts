@@ -5,10 +5,10 @@ export const HOW_IT_WORKS_MARKUP = String.raw`
   <header class="h3-intro">
     <span class="h3-eyebrow">How it works</span>
     <h2 id="h3-title"><span class="ln"><span>Eight stages.</span></span><span class="ln"><span>One scan each.</span></span></h2>
-    <p>The tyre below is a solid tyre. It gets an ID on its steel band, then each station adds what it knows, and the passport builds itself as the tyre moves through the plant.</p>
+    <p>This solid tyre gets an ID on its steel band. Each station adds what it knows, and the passport builds itself.</p>
     <div class="h3-alt">
       <b>On a pneumatic line</b>
-      <span>There is no steel band. The ID is a printed label applied at the building machine, the count comes from the machine's own signal, and the tyre is cured in a bladder press. The passport builds the same way.</span>
+      <span>No steel band here. The ID is a printed label, the count comes from the machine's own signal, and the passport builds the same way.</span>
       <a href="/passport">Walk through a pneumatic line <i aria-hidden="true">&rarr;</i></a>
     </div>
   </header>
@@ -34,37 +34,37 @@ export const HOW_IT_WORKS_MARKUP = String.raw`
         <article class="h3-item">
           <span class="h3-st">03 · Prepare steel band</span>
           <h3><span class="ln"><span>The tyre is born</span></span><span class="ln"><span>on the band.</span></span></h3>
-          <p>A heat-resistant ID goes on the steel band, so the record starts before any rubber does. Band batch and preparation time are logged.</p>
+          <p>A heat-resistant ID goes on the steel band, so the record starts before any rubber does.</p>
           <dl><dt>Device</dt><dd>Label printer</dd><dt>Replaces</dt><dd>Hand marking</dd></dl>
         </article>
         <article class="h3-item">
           <span class="h3-st">04 · Build layers</span>
           <h3><span class="ln"><span>Built and traced,</span></span><span class="ln"><span>layer by layer.</span></span></h3>
-          <p>Base, cushion and tread are each linked to their compound batch. A fixed scanner reads the tyre as the band is mounted.</p>
+          <p>Base, cushion and tread are each linked to their batch. If the machine stops, one press calls the right team.</p>
           <dl><dt>Device</dt><dd>Fixed scanner at the build machine</dd><dt>Replaces</dt><dd>The production sheet</dd></dl>
         </article>
         <article class="h3-item">
           <span class="h3-st">05 · Cure</span>
           <h3><span class="ln"><span>The press</span></span><span class="ln"><span>logs itself.</span></span></h3>
-          <p>A clip-on logger records press temperature and open and close times for every cycle, linked to the tyre and its mould.</p>
+          <p>A clip-on logger records temperature and open and close times for every cycle.</p>
           <dl><dt>Device</dt><dd>Press logger, read-only</dd><dt>Replaces</dt><dd>The press logbook</dd></dl>
         </article>
         <article class="h3-item">
           <span class="h3-st">06 · Check quality</span>
           <h3><span class="ln"><span>Checked</span></span><span class="ln"><span>and signed.</span></span></h3>
-          <p>Ultrasound, weight, hardness and dimensions are saved against the tyre, each shown against its spec. The inspector signs off.</p>
+          <p>Ultrasound, weight, hardness and size are checked against spec. The inspector signs off.</p>
           <dl><dt>Device</dt><dd>Tablet and the plant's instruments</dd><dt>Replaces</dt><dd>The check sheet</dd></dl>
         </article>
         <article class="h3-item">
           <span class="h3-st">07 · Store</span>
           <h3><span class="ln"><span>Found in seconds,</span></span><span class="ln"><span>held in one tap.</span></span></h3>
-          <p>A scan at the rack records where every tyre sits, so any tyre can be located and held without a search.</p>
+          <p>One scan at the rack records where a tyre sits, so it can be found and held without a search.</p>
           <dl><dt>Device</dt><dd>Handheld scanner</dd><dt>Replaces</dt><dd>The stock sheet</dd></dl>
         </article>
         <article class="h3-item">
           <span class="h3-st">08 · Ship</span>
           <h3><span class="ln"><span>Shipped,</span></span><span class="ln"><span>never forgotten.</span></span></h3>
-          <p>Pallet, container, export order and customer are linked. When a claim arrives months later, the full history is one scan away.</p>
+          <p>Pallet, container, order and customer are linked. Months later, the full history is one scan away.</p>
           <dl><dt>Device</dt><dd>Handheld scanner</dd><dt>Replaces</dt><dd>The handwritten delivery note</dd></dl>
         </article>
       </div>
@@ -89,6 +89,7 @@ export const HOW_IT_WORKS_MARKUP = String.raw`
         <tr><td data-label="Today">A tyre's history is spread across paper forms</td><td data-label="With Tyode">One scan opens its full Digital Passport</td></tr>
         <tr><td data-label="Today">Defect causes are debated from experience</td><td data-label="With Tyode">Likely causes are ranked by statistical evidence, every source cited</td></tr>
         <tr><td data-label="Today">A suspect batch means searching records for days</td><td data-label="With Tyode">Every affected tyre is found and held in one action</td></tr>
+        <tr><td data-label="Today">A stopped machine waits while someone goes to find help</td><td data-label="With Tyode">One press alerts the right team and starts the clock</td></tr>
         <tr><td data-label="Today">Questions go to whoever kept the paperwork</td><td data-label="With Tyode">Anyone can ask Tyode in plain language</td></tr>
           </tbody>
         </table>
