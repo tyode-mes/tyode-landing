@@ -18,4 +18,4 @@ export const SITE_TITLE = "Tyode - Traceability for Solid and Pneumatic Tyres";
 
 /** ~155 characters: roughly what Google shows under the title in results */
 export const SITE_DESCRIPTION =
-  "Tyode counts every green tyre at the machine, gives each solid and pneumatic tyre a digital passport, and uses AI to explain defects with every source cited.";
+  "Tyode counts every green tyre, gives each solid and pneumatic tyre a digital passport, explains defects with AI, and calls the right team when a machine stops.";

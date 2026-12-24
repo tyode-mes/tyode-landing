@@ -24,19 +24,30 @@
 .ov .ln + .ln > span{transition-delay:.12s}
 
 /* headline: lines rise, then a scroll-linked focus pull settles the type */
-.ov .ov-head{--p:0;max-width:1100px;margin:0 auto;text-align:center} /* room for "Process intelligence" on one line at the largest size */
-.ov .ov-kicker{display:inline-block;font-size:13px;font-weight:600;color:var(--ink-2);
+/* headline on the left, the one-line answer beside it; "Process intelligence" stays on one line at every size */
+.ov .ov-head{--p:0;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34ch);column-gap:clamp(32px,5vw,84px);align-items:end}
+.ov .ov-kicker{grid-column:1/-1;display:block;font-size:13px;font-weight:600;color:var(--ink-2);
   opacity:0;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .ov .ov-head.in .ov-kicker{opacity:1;transform:none}
-.ov .ov-head h2{margin:14px 0 0;font-size:clamp(2.8rem,7.4vw,7.2rem);font-weight:600;line-height:.95;
+.ov .ov-head h2{margin:14px 0 0;font-size:clamp(3rem,5.8vw,5.5rem);font-weight:600;line-height:.98;
   letter-spacing:-.055em;
-  opacity:calc(.25 + var(--p) * .75);
-  transform:translate3d(0,calc((1 - var(--p)) * 36px),0);will-change:transform,opacity}
+  transform:translate3d(0,calc((1 - var(--p)) * 28px),0);will-change:transform}
 .ov .ov-head .ln + .ln > span{background:linear-gradient(180deg,#5b5b60,#9a9aa0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ov .ov-head p{margin:26px auto 0;max-width:50ch;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ink-2);
+.ov .ov-head p{margin:0;padding-bottom:.5em;text-wrap:balance;max-width:34ch;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--ink-2);
   opacity:0;transform:translateY(12px);
   transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
 .ov .ov-head.in p{opacity:1;transform:none;filter:none}
+
+/* three moments: each rail fills, and its line lights up, as the row travels up the screen (--m, 0 to 1) */
+.ov .ov-moments{--m:0;list-style:none;max-width:1240px;margin:clamp(48px,8vh,88px) auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ov .ov-moments li{--on:clamp(0,calc(var(--m) * 3 - var(--n)),1);position:relative;padding-top:22px}
+.ov .ov-moments li:nth-child(1){--n:0}
+.ov .ov-moments li:nth-child(2){--n:1}
+.ov .ov-moments li:nth-child(3){--n:2}
+.ov .ov-moments i{position:absolute;left:0;top:0;width:100%;height:2px;border-radius:2px;background:var(--hair);overflow:hidden}
+.ov .ov-moments i::after{content:"";position:absolute;inset:0;background:var(--sig);transform:scaleX(var(--on));transform-origin:left}
+.ov .ov-moments span{display:block;font-size:14px;font-weight:500;color:var(--ink-2)}
+.ov .ov-moments b{display:block;margin-top:6px;font-size:clamp(1.25rem,1.75vw,1.65rem);font-weight:600;letter-spacing:-.035em;line-height:1.15;text-wrap:balance;opacity:calc(.3 + var(--on) * .7)}
 
 /* built for every desk */
 .ov .ov-desks{max-width:1240px;margin:clamp(64px,10vh,112px) auto 0}
@@ -111,6 +122,18 @@
 @keyframes ov-bob{0%,60%,100%{transform:none}30%{transform:translateY(4px)}}
 .ov .ov-note{margin:0;font-size:12px;color:var(--ink-3);text-align:center}
 
+@media (max-width:900px){
+  .ov .ov-head{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .ov .ov-head h2{font-size:clamp(1.8rem,9.6vw,5rem)}
+  .ov .ov-head p{max-width:40ch;padding-bottom:0}
+}
+/* phones: the moments stack, with the rail running down the side */
+@media (max-width:700px){
+  .ov .ov-moments{grid-template-columns:minmax(0,1fr);gap:6px}
+  .ov .ov-moments li{padding:12px 0 12px 20px}
+  .ov .ov-moments i{width:2px;height:100%}
+  .ov .ov-moments i::after{transform:scaleY(var(--on));transform-origin:top}
+}
 @media (max-width:1000px){
   .ov .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ov .ov-floor{grid-template-columns:1fr}
@@ -127,5 +150,6 @@
   .ov::before{opacity:1;transform:translateX(-50%)}
   .ov .ln > span,.ov .ov-head h2{transform:none;filter:none;letter-spacing:-.055em}
   .ov .ov-kicker,.ov .ov-head p,.ov .ov-tile,.ov .ov-eb,.ov .ov-tile h3,.ov .ov-tile p,.ov .ov-floor li,.ov .ov-close{opacity:1;transform:none;filter:none}
+  .ov .ov-moments{--m:1}
   .ov .ov-floor::before,.ov .ov-floor li::before,.ov .ov-tile svg .sig,.ov .ov-tile svg .dot{transform:none}
 }

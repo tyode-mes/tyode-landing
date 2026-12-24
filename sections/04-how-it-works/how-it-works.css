@@ -3,7 +3,7 @@
   --gut:clamp(20px,4vw,56px);
   --edge:max(var(--gut),calc((100% - 1360px) / 2 + var(--gut)));
   --ink:#0c0c0d; --ink-2:rgb(12 12 13 / .62); --ink-3:rgb(12 12 13 / .38); --hair:rgb(12 12 13 / .12);
-  --ease:cubic-bezier(.16,1,.3,1); --p:0;
+  --ease:cubic-bezier(.16,1,.3,1);
   position:relative; color:var(--ink); background:#ececed;
   font-family:var(--font-inter,"Inter"),system-ui,sans-serif; font-feature-settings:"cv11","ss01";
 }
@@ -135,8 +135,7 @@
 
 /* passport card, bottom right locked to 1360px grid */
 .h3 .h3-pass{position:absolute;z-index:3;right:var(--edge);bottom:clamp(28px,5.2vh,56px);width:clamp(250px,21vw,296px);
-  padding:15px 18px 8px;border-radius:14px;background:rgb(255 255 255 / .82);
-  backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);
+  padding:15px 18px 8px;border-radius:14px;background:rgb(255 255 255 / .94);
   border:1px solid rgb(12 12 13 / .08);box-shadow:0 24px 50px -32px rgb(0 0 0 / .24);contain:layout style}
 .h3 .h3-pass-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--hair)}
 .h3 .h3-pass-head small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}

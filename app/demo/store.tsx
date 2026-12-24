@@ -5,6 +5,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { ALERTS, COOL, RULES, TYRES, type Rule } from "./data";
+import { ANDON_START, type AndonState } from "./andon/calls";
 
 export type Scan = { serial: string; at: string; stage: string; result: "ok" | "blocked" | "undone" };
 export type DemoState = {
@@ -17,11 +18,12 @@ export type DemoState = {
   rules: Record<string, Pick<Rule, "on" | "limit">>;
   scans: Scan[];
   supervisorAlerts: string[];
+  andon: AndonState;
 };
 
 const START: DemoState = {
   lang: "EN", report: "draft", dismissReason: "", summary: null, batchHold: [], approvedUnattributed: false,
-  rules: Object.fromEntries(RULES.map((r) => [r.id, { on: r.on, limit: r.limit }])), scans: [], supervisorAlerts: [],
+  rules: Object.fromEntries(RULES.map((r) => [r.id, { on: r.on, limit: r.limit }])), scans: [], supervisorAlerts: [], andon: ANDON_START,
 };
 const KEY = "tyode-demo-v3";
 

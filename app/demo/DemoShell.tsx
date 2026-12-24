@@ -11,13 +11,14 @@ import { DemoProvider, heldList, openAlerts, useDemo } from "./store";
 import { Icon } from "./ui";
 import s from "./demo.module.css";
 
-type Item = { href: string; label: string; icon: string; badge?: (n: { alerts: number; held: number }) => number };
+type Item = { href: string; label: string; icon: string; badge?: (n: { alerts: number; held: number; calls: number }) => number };
 const NAV: { group: string; items: Item[] }[] = [
   {
     group: "The floor",
     items: [
       { href: "/demo", label: "Overview", icon: "overview" },
       { href: "/demo/count", label: "Green tyre count", icon: "tyre" },
+      { href: "/demo/andon", label: "Digital ANDON", icon: "andon", badge: (n) => n.calls },
       { href: "/demo/alerts", label: "Alerts", icon: "alert", badge: (n) => n.alerts },
       { href: "/demo/holds", label: "Holds", icon: "lock", badge: (n) => n.held },
     ],
@@ -54,7 +55,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   const [bell, setBell] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const open = openAlerts(st);
-  const counts = { alerts: open.length, held: heldList(st).length };
+  const counts = { alerts: open.length, held: heldList(st).length, calls: st.andon.calls.length };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

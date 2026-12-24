@@ -34,6 +34,7 @@ const PATHS: Record<string, string> = {
   sliders: "M5 4v16M12 4v16M19 4v16M3 15h4M10 8h4M17 13h4",
   tablet: "M6 3h12v18H6zM11 18h2",
   check: "M5 4h14v16H5zM8.5 9l1.5 1.5 3-3M8.5 15h7",
+  andon: "M8.5 3h7v14h-7zM8.5 7.7h7M8.5 12.3h7M12 17v3M7 20.5h10",
   bell: "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20h4",
 };
 
