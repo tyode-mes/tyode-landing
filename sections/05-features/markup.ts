@@ -162,13 +162,40 @@ export const FEATURES_MARKUP = String.raw`
       <g class="pop" style="--d:1.7s"><rect class="tile" x="290" y="394" width="220" height="48" rx="24"/><text x="400" y="422" text-anchor="middle" class="tx-ink">Places no holds</text></g>
       <g class="pop" style="--d:1.8s"><rect class="tile pick" x="540" y="394" width="220" height="48" rx="24"/><text x="650" y="422" text-anchor="middle" class="tx-ink">Engineer approves</text></g>
     </svg></div>
+
+    <!-- 09 DIGITAL ANDON -->
+    <div class="sc" data-s="8"><svg viewBox="0 0 800 460" aria-hidden="true">
+      <g class="pop" style="--d:.1s"><text x="40" y="34">Button panel · BM-04</text>
+        <rect class="hl" x="40" y="50" width="280" height="250" rx="20"/></g>
+      <g class="pop" style="--d:.25s"><rect class="tile pick" x="58" y="68" width="94" height="100" rx="14"/><circle cx="105" cy="106" r="15" class="f-sig"/><text x="105" y="150" text-anchor="middle" class="tx-sig" style="font-size:9px;letter-spacing:.02em">Maintenance</text></g>
+      <g class="pop" style="--d:.35s"><rect class="tile" x="162" y="68" width="94" height="100" rx="14"/><circle cx="209" cy="106" r="15" fill="none" stroke="#f2f2f3" stroke-width="1.4"/><text x="209" y="150" text-anchor="middle" style="font-size:9px;letter-spacing:.02em">Material</text></g>
+      <g class="pop" style="--d:.45s"><rect class="tile" x="58" y="182" width="94" height="100" rx="14"/><circle cx="105" cy="220" r="15" fill="none" stroke="#f2f2f3" stroke-width="1.4"/><text x="105" y="264" text-anchor="middle" style="font-size:9px;letter-spacing:.02em">Other</text></g>
+      <g class="pop" style="--d:.55s"><rect class="tile" x="162" y="182" width="94" height="100" rx="14"/><circle cx="209" cy="220" r="15" fill="none" stroke="#f2f2f3" stroke-width="1.4"/><text x="209" y="264" text-anchor="middle" style="font-size:9px;letter-spacing:.02em">Help</text></g>
+      <g class="pop" style="--d:.65s"><rect x="274" y="68" width="28" height="38" rx="6" class="f-sig"/><rect x="274" y="112" width="28" height="38" rx="6" fill="#2a2a2d"/><rect x="274" y="156" width="28" height="38" rx="6" fill="#2a2a2d"/><rect x="274" y="200" width="28" height="38" rx="6" fill="#2a2a2d"/><rect x="274" y="244" width="28" height="38" rx="6" fill="#2a2a2d"/></g>
+      <path class="ln draw" style="--len:60;--d:.8s" d="M320 118 H360"/>
+      <g class="pop" style="--d:.3s"><text x="360" y="34">Every machine, live</text><text x="760" y="34" text-anchor="end" class="tx-ink">1 of 6 stopped</text></g>
+      <g class="pop" style="--d:.5s"><rect class="hl" x="360" y="182" width="126" height="118" rx="16"/><text x="376" y="210" class="tx-ink">BM-01</text><text x="376" y="280">Running</text></g>
+      <g class="pop" style="--d:.6s"><rect class="hl" x="497" y="182" width="126" height="118" rx="16"/><text x="513" y="210" class="tx-ink">BM-02</text><text x="513" y="280">Running</text></g>
+      <g class="pop" style="--d:.7s"><rect class="hl" x="634" y="182" width="126" height="118" rx="16"/><text x="650" y="210" class="tx-ink">BM-03</text><text x="650" y="280">Running</text></g>
+      <g class="pop" style="--d:1s"><rect x="360" y="50" width="126" height="118" rx="16" class="f-sig"/><text x="376" y="78" style="fill:#0c0c0d;font-weight:600">BM-04</text><text x="376" y="122" style="fill:#0c0c0d;font-size:28px;letter-spacing:-.02em;font-weight:600">6 min</text><text x="376" y="148" style="fill:#0c0c0d;font-weight:600">Stopped</text></g>
+      <g class="pop" style="--d:.8s"><rect class="hl" x="497" y="50" width="126" height="118" rx="16"/><text x="513" y="78" class="tx-ink">BM-05</text><text x="513" y="148">Running</text></g>
+      <g class="pop" style="--d:.9s"><rect class="lim" x="634" y="50" width="126" height="118" rx="16"/><text x="650" y="78">BM-06</text><text x="650" y="148">Not planned</text></g>
+      <line class="hl" x1="100" y1="352" x2="700" y2="352"/>
+      <line class="ln draw" style="--len:400;--d:1.2s" x1="100" y1="352" x2="500" y2="352"/>
+      <circle class="node" style="--d:1.2s" cx="100" cy="352" r="8"/><circle class="node" style="--d:1.5s" cx="300" cy="352" r="8"/><circle class="node" style="--d:1.8s" cx="500" cy="352" r="8"/><circle cx="700" cy="352" r="8" fill="#0c0c0d" class="s-sig" stroke-width="1.6"/>
+      <g class="pop" style="--d:1.2s"><text x="100" y="388" text-anchor="middle" class="tx-ink">Press</text></g>
+      <g class="pop" style="--d:1.5s"><text x="300" y="388" text-anchor="middle" class="tx-ink">Acknowledge</text></g>
+      <g class="pop" style="--d:1.8s"><text x="500" y="388" text-anchor="middle" class="tx-ink">Resolve</text></g>
+      <g class="pop" style="--d:2s"><text x="700" y="388" text-anchor="middle" class="tx-sig">Restart</text></g>
+      <g class="pop" style="--d:2.2s"><text x="400" y="430" text-anchor="middle">Every step timed · shift report written automatically</text></g>
+    </svg></div>
   </template>
 
   <!-- intro -->
   <header class="ft-intro">
-    <div class="ft-kicker"><span>Features</span><span>Trace · Check · Explain</span></div>
+    <div class="ft-kicker"><span>Features</span><span>Trace · Check · Explain · Respond</span></div>
     <h2 class="ft-h" id="ft-title"><span class="ln"><span>One passport.</span></span><span class="ln"><span>Every tyre explained.</span></span></h2>
-    <p class="ft-lede">Tyode counts every green tyre from the machine, records where each solid and pneumatic tyre came from and what its checks found, and helps engineers find why the bad ones failed. It reads the machines and instruments the plant already has, read-only, without slowing the line.</p>
+    <p class="ft-lede">Tyode counts every tyre, records its history, helps engineers explain defects and calls the right team when a machine stops. It only reads from your machines, so the line never slows.</p>
   </header>
 
   <!-- pinned scroll stage -->
@@ -182,65 +209,72 @@ export const FEATURES_MARKUP = String.raw`
 
           <article class="ft-item" data-i="0">
             <h3><span class="ln"><span>Counted by machine,</span></span><span class="ln"><span>not by hand.</span></span></h3>
-            <p>Every build is read from the machine's PLC or, on machines without one, the auto-stitch start, stitch and end signals from clip-on auxiliary contacts, and only counts if it takes the minimum build time for the tyre size.</p>
-            <ul><li>Staff-card sign-in</li><li>Short cycles reviewed</li><li>Heartbeat alert</li></ul>
+            <p>Every build is read from the machine's own signal, and only counts if it takes the minimum build time for its size.</p>
+            <ul><li>PLC or clip-on contacts</li><li>Staff-card sign-in</li><li>Short cycles reviewed</li><li>Heartbeat alert</li></ul>
           </article>
           <article class="ft-item" data-i="1">
             <h3><span class="ln"><span>One tyre.</span></span><span class="ln"><span>One passport.</span></span></h3>
-            <p>A heat-resistant label on each pneumatic green tyre, or a Data Matrix code on a solid tyre's steel band. Every stage adds itself with one scan, from compound batch and press to inspection.</p>
+            <p>A heat-resistant label on a pneumatic tyre, or a code on a solid tyre's steel band. Every stage adds itself with one scan.</p>
             <ul><li>Solid and pneumatic</li><li>One scan per stage</li><li>Works offline</li></ul>
           </article>
           <article class="ft-item" data-i="2">
             <h3><span class="ln"><span>Contain a bad batch</span></span><span class="ln"><span>in one click.</span></span></h3>
-            <p>Flag a batch, band or press and see every tyre it touched: in work in progress, in the warehouse, or already in a container. Hold them all at once.</p>
+            <p>Flag a batch, band or press and see every tyre it touched, even those already in a container. Hold them all at once.</p>
             <ul><li>Trace back and forward</li><li>Container level</li><li>Claim lookup in seconds</li></ul>
           </article>
           <article class="ft-item" data-i="3">
             <h3><span class="ln"><span>Every check,</span></span><span class="ln"><span>on the record.</span></span></h3>
-            <p>On both lines, weight and dimensions come straight from the plant's scales and gauges and are checked against the specification for the size. Solid lines also record the ultrasound verdict and hardness per layer. The instruments measure; the inspector decides.</p>
+            <p>Weight and size come straight from the plant's scales and gauges and are checked against spec. The instruments measure; the inspector decides.</p>
             <ul><li>Weight and size · both lines</li><li>Pass or fail vs spec</li><li>Ultrasound · solid</li><li>Shore A per layer · solid</li></ul>
           </article>
           <article class="ft-item" data-i="4">
             <h3><span class="ln"><span>Catch the drift</span></span><span class="ln"><span>before the scrap.</span></span></h3>
-            <p>Statistical rules watch weight, hardness and size by build line, mould and press. A drift toward a limit raises an alert while every tyre still passes.</p>
+            <p>Rules watch weight, hardness and size by line, mould and press. A drift raises an alert while every tyre still passes.</p>
             <ul><li>Drift alerts</li><li>Rubber giveaway</li><li>Supervisor alerts</li></ul>
           </article>
           <article class="ft-item" data-i="5">
             <span class="ft-tag">Solid lines only</span>
             <h3><span class="ln"><span>See the core</span></span><span class="ln"><span>the surface hides.</span></span></h3>
-            <p>Thick solid rubber cures from the outside in. Tyode turns each press's temperature log into an estimate of how well the core cured, checked first against a thermocouple inside a test tyre, and sends doubtful tyres to ultrasound first.</p>
-            <ul><li>Press loggers</li><li>Validated model</li><li>Risk-based checks</li></ul>
+            <p>Thick rubber cures from the outside in. Tyode estimates the core from each press's temperature log and sends doubtful tyres to ultrasound first.</p>
+            <ul><li>Press loggers</li><li>Checked by thermocouple</li><li>Risk-based checks</li></ul>
           </article>
           <article class="ft-item" data-i="6">
             <h3><span class="ln"><span>Find the cause,</span></span><span class="ln"><span>not someone to blame.</span></span></h3>
-            <p>Defect rates are compared across presses, moulds, batches and cure curves, with sample sizes shown. Engineers get a lead to check, and the cost in rupees.</p>
+            <p>Defect rates are compared across presses, moulds and batches, with sample sizes shown. Engineers get a lead to check, and the cost in rupees.</p>
             <ul><li>Process clues</li><li>Cost of poor quality</li><li>Mould life</li></ul>
           </article>
           <article class="ft-item" data-i="7">
             <h3><span class="ln"><span>An AI detective</span></span><span class="ln"><span>that shows its working.</span></span></h3>
-            <p>When a rule fires, the AI Root-Cause Detective compares failed tyres with good ones, ranks the likely causes and drafts a report with every source cited. An engineer approves it; the AI never places a hold. Ask Tyode answers plain-language questions from the same records.</p>
+            <p>When a rule fires, it compares failed tyres with good ones and drafts a report with every source cited. An engineer approves it; the AI never places a hold.</p>
             <ul><li>Every source cited</li><li>Engineer approves</li><li>Runs on a local model</li><li>Ask Tyode</li></ul>
+          </article>
+          <article class="ft-item" data-i="8">
+            <span class="ft-tag">Digital ANDON</span>
+            <h3><span class="ln"><span>One press.</span></span><span class="ln"><span>The right team knows.</span></span></h3>
+            <p>An operator presses one of four buttons. The stack light comes on, the team is alerted and the clock starts. Supervisors see every machine live.</p>
+            <ul><li>Unanswered calls escalate</li><li>Downtime and response times</li><li>Unreported stops flagged</li><li>Automatic shift reports</li><li>Keeps presses offline</li></ul>
           </article>
         </div>
 
         <div class="ft-rulebox" aria-hidden="true">
-          <div class="ft-groups"><span id="ft-g0" class="on">Trace</span><span id="ft-g1">Check</span><span id="ft-g2">Explain</span></div>
-          <span class="ft-rule"><i class="ft-tick" style="left:37.5%"></i><i class="ft-tick" style="left:62.5%"></i><span class="ft-marker"></span></span>
+          <div class="ft-groups"><span id="ft-g0" class="on">Trace</span><span id="ft-g1">Check</span><span id="ft-g2">Explain</span><span id="ft-g3">Respond</span></div>
+          <span class="ft-rule"><i class="ft-tick" style="left:33.333%"></i><i class="ft-tick" style="left:55.556%"></i><i class="ft-tick" style="left:88.889%"></i><span class="ft-marker"></span></span>
           <ol class="ft-names">
             <li style="--i:0"><button data-go="0" tabindex="-1">Count</button></li>
-            <li style="--i:.142857"><button data-go="1" tabindex="-1">Passport</button></li>
-            <li style="--i:.285714"><button data-go="2" tabindex="-1">Contain</button></li>
-            <li style="--i:.428571"><button data-go="3" tabindex="-1">Checks</button></li>
-            <li style="--i:.571429"><button data-go="4" tabindex="-1">Drift</button></li>
-            <li style="--i:.714286"><button data-go="5" tabindex="-1">Core cure</button></li>
-            <li style="--i:.857143"><button data-go="6" tabindex="-1">Clues</button></li>
-            <li style="--i:1"><button data-go="7" tabindex="-1">AI</button></li>
+            <li style="--i:.125"><button data-go="1" tabindex="-1">Passport</button></li>
+            <li style="--i:.25"><button data-go="2" tabindex="-1">Contain</button></li>
+            <li style="--i:.375"><button data-go="3" tabindex="-1">Checks</button></li>
+            <li style="--i:.5"><button data-go="4" tabindex="-1">Drift</button></li>
+            <li style="--i:.625"><button data-go="5" tabindex="-1">Core cure</button></li>
+            <li style="--i:.75"><button data-go="6" tabindex="-1">Clues</button></li>
+            <li style="--i:.875"><button data-go="7" tabindex="-1">AI</button></li>
+            <li style="--i:1"><button data-go="8" tabindex="-1">Andon</button></li>
           </ol>
         </div>
       </div>
 
       <div class="ft-screen" id="ft-screen" aria-hidden="true">
-        <div class="ft-hud"><span class="rec"><i></i><span id="ft-hud-l">Trace / Green tyre count</span></span><span class="clk"><span id="ft-clock">Pilot line · 02:14:09</span><span id="ft-hud-r">01 / 08</span></span></div>
+        <div class="ft-hud"><span class="rec"><i></i><span id="ft-hud-l">Trace / Green tyre count</span></span><span class="clk"><span id="ft-clock">Pilot line · 02:14:09</span><span id="ft-hud-r">01 / 09</span></span></div>
         <div id="ft-scenes-desk"></div>
         <div class="ft-bloom"></div><div class="ft-sheen"></div><div class="ft-prog"><i></i></div>
         <div class="ft-foot"><div class="ft-readout" id="ft-readout"><small>Machine count</small><b>104</b> builds, <em>log said 120</em></div><span>Concept visual · sample data</span></div>

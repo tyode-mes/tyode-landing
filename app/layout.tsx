@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     "process intelligence",
     "tyre quality control",
     "manufacturing traceability",
+    "digital andon",
+    "machine downtime tracking",
   ],
   alternates: { canonical: "/" },
   openGraph: {

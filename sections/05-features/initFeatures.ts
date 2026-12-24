@@ -4,7 +4,7 @@
 
 import { scrollBus } from "@/lib/scrollBus";
 
-/* g = ruler group: 0 Trace, 1 Check, 2 Explain. */
+/* g = ruler group: 0 Trace, 1 Check, 2 Explain, 3 Respond. */
 type Meta = { mod: string; st: string; hud: string; ro: string; g: number };
 
 const META: Meta[] = [
@@ -16,6 +16,7 @@ const META: Meta[] = [
   { g: 2, mod: "Explain", st: "Why", hud: "Explain / Core cure · solid", ro: '<small>Core cure estimate</small><em><b data-n="86">86</b>%</em>, below target' },
   { g: 2, mod: "Explain", st: "Why", hud: "Explain / Process clues", ro: "<small>Process clue</small>Press 3, <em>check cure</em>" },
   { g: 2, mod: "Explain", st: "Why", hud: "Explain / AI Root-Cause Detective", ro: "<small>Draft · engineer to approve</small>Batch <em>C-1182</em>" },
+  { g: 3, mod: "Respond", st: "Who's on it", hud: "Respond / Digital ANDON", ro: '<small>Downtime clock</small>BM-04, <em>stopped <b data-n="6">6</b> min</em>' },
 ];
 
 export function initFeatures(sec: HTMLElement): () => void {
@@ -97,7 +98,8 @@ export function initFeatures(sec: HTMLElement): () => void {
   /* pinned stage refs & cached geometry */
   const idx = $("#ft-index"), mod = $("#ft-module"), hudL = $("#ft-hud-l"), hudR = $("#ft-hud-r"),
         ro = $("#ft-readout"), screen = $("#ft-screen"), clk = $("#ft-clock");
-  const gs = [0, 1, 2].map((k) => $("#ft-g" + k));
+  const rule = $(".ft-rulebox");
+  const gs = [0, 1, 2, 3].map((k) => $("#ft-g" + k));
   let cur = -1, stacked = false, active = false;
   let scrollTop = 0, scrollHeight = 1, lastPStr = "";
   let cutRaf1 = 0, cutRaf2 = 0;
@@ -196,7 +198,7 @@ export function initFeatures(sec: HTMLElement): () => void {
     const pStr = p.toFixed(4);
     if (pStr !== lastPStr) {
       lastPStr = pStr;
-      sec.style.setProperty("--p", pStr);
+      rule.style.setProperty("--p", pStr); // on the ruler only: on the section it would restyle every scene each frame
     }
     show(Math.min(N - 1, Math.floor(p * N * 0.9999)));
   }

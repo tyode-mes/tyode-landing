@@ -41,6 +41,13 @@ const SCREENS: PrototypeScreen[] = [
     src: "/prototype/detective-report.webp",
     alt: "High-fidelity Tyode prototype screen showing the Detective report correlating defect clusters across moulds, shifts, and compound batches.",
   },
+  {
+    id: "05",
+    title: "Digital ANDON",
+    caption: "Working prototype: ESP32 button panels, a live dashboard and automated shift reports.",
+    src: "/prototype/digital-andon.webp",
+    alt: "Tyode demo screen showing Digital ANDON on sample data, with live machine tiles, open calls, and the four-button panel with its stack light.",
+  },
 ];
 
 export default function Prototype() {
