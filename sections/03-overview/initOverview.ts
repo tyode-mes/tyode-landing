@@ -1,6 +1,8 @@
-/* Section 03: scroll-linked focus pull on the headline, staggered reveals,
+/* Section 03: scroll-linked headline, moments and hero fade, staggered reveals,
    icon line-draws and a pointer sheen on the tiles.
    Runs once on mount and returns a cleanup function (safe under React Strict Mode). */
+
+import { scrollBus } from "@/lib/scrollBus";
 
 export function initOverview(sec: HTMLElement): () => void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,58 +41,48 @@ export function initOverview(sec: HTMLElement): () => void {
     cleanups.push(() => tile.removeEventListener("pointermove", move));
   });
 
-  /* 3. Headline focus pull: --p goes 0 -> 1 as the headline rises into place */
+  /* 3. Scroll-linked motion, all in one place: the headline settles (--p), the three moments fill
+     (--m), and the hero above drifts back and fades as this card slides over it. Positions are measured
+     once and again on resize, never while scrolling, and only transform and opacity change, so every
+     frame stays cheap on phones too. scrollBus calls this in the same frame it moves the page. */
   const head = sec.querySelector<HTMLElement>(".ov-head");
-  if (head && !reduce) {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = head.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.6)));
-      head.style.setProperty("--p", p.toFixed(3));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    cleanups.push(() => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    });
-  } else if (head) {
-    head.style.setProperty("--p", "1");
-  }
-
-  /* 4. Card rise: the overview slides up over the hero, which drifts back
-     and fades (no zoom). Works on whatever section sits directly above this one,
-     so no hero or page changes are needed. */
+  const moments = sec.querySelector<HTMLElement>(".ov-moments");
   const hero = sec.previousElementSibling as HTMLElement | null;
-  if (hero && !reduce) {
-    hero.style.transformOrigin = "50% 0%";
-    hero.style.willChange = "transform, opacity, filter";
-    let raf2 = 0;
-    const tick = () => {
-      raf2 = 0;
-      const vh = window.innerHeight;
-      const top = sec.getBoundingClientRect().top;
-      const hp = Math.min(1, Math.max(0, (vh - top) / vh)); // 0: overview below the fold, 1: overview at the top
+  if (reduce) {
+    head?.style.setProperty("--p", "1");
+  } else {
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    let secTop = 0, headTop = 0, momTop = 0, momH = 0;
+    let lastP = "", lastM = "", lastH = "";
+    const measure = () => {
+      const y = window.scrollY;
+      secTop = sec.getBoundingClientRect().top + y;
+      if (head) headTop = head.getBoundingClientRect().top + y;
+      if (moments) {
+        const r = moments.getBoundingClientRect();
+        momTop = r.top + y;
+        momH = r.height;
+      }
+    };
+    const update = (y: number, vh: number) => {
+      const p = clamp01((y + vh - headTop) / (vh * 0.6)).toFixed(3);
+      if (p !== lastP) head?.style.setProperty("--p", (lastP = p));
+      const m = clamp01((y + vh * 0.9 - momTop) / (vh * 0.4 + momH * 0.5)).toFixed(3);
+      if (m !== lastM) moments?.style.setProperty("--m", (lastM = m));
+      if (!hero) return;
+      const hp = clamp01((y + vh - secTop) / vh); // 0: overview below the fold, 1: overview at the top
+      const h = hp.toFixed(3);
+      if (h === lastH) return;
+      lastH = h;
       const e = hp * hp * (3 - 2 * hp); // smoothstep
       hero.style.transform = `translate3d(0, ${(hp * vh * 0.55).toFixed(1)}px, 0)`;
       hero.style.opacity = (1 - e * 0.65).toFixed(3);
-      hero.style.filter = e > 0.01 ? `blur(${(e * 6).toFixed(2)}px)` : "";
     };
-    const onScroll2 = () => { if (!raf2) raf2 = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener("scroll", onScroll2, { passive: true });
-    window.addEventListener("resize", onScroll2);
-    cleanups.push(() => {
-      window.removeEventListener("scroll", onScroll2);
-      window.removeEventListener("resize", onScroll2);
-      cancelAnimationFrame(raf2);
-      ["transform", "opacity", "filter", "transformOrigin", "willChange"].forEach((k) => hero.style.removeProperty(k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())));
-    });
+    measure();
+    if (hero) hero.style.willChange = "transform, opacity";
+    cleanups.push(scrollBus.onResize(measure));
+    cleanups.push(scrollBus.subscribe((s) => update(s.y, s.vh)));
+    cleanups.push(() => ["transform", "opacity", "will-change"].forEach((k) => hero?.style.removeProperty(k)));
   }
 
   return () => { io.disconnect(); cleanups.forEach((f) => f()); };
