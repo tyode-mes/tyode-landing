@@ -1,6 +1,5 @@
 /* Floating dark capsule, centred at the top of the page */
 .nav {
-  --scroll: 0;
   --k: 0; /* 0 = full width at the top, 1 = tightened (follows the scroll) */
   --gut: clamp(12px, 2.4vw, 40px);
   --ink: #0c0c0d;
@@ -306,12 +305,11 @@
   pointer-events: none;
 }
 
-.progress::before {
-  content: "";
+.progress i {
   position: absolute;
   inset: 0;
   background: rgb(255 255 255 / 0.75);
-  transform: scaleX(var(--scroll));
+  transform: scaleX(0);
   transform-origin: left;
 }
 
@@ -405,8 +403,17 @@
   }
 }
 
-@media (max-width: 420px) {
-  .cta {
+/* the smallest phones: keep the bar full width and drop the card icon, so the menu button always fits */
+@media (max-width: 374px) {
+  .nav {
+    width: calc(100% - 2 * var(--gut));
+  }
+
+  .signIn {
+    padding: 0 14px;
+  }
+
+  .signIn svg {
     display: none;
   }
 }

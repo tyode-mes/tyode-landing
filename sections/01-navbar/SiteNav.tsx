@@ -92,13 +92,15 @@ export default function SiteNav() {
 
   useEffect(() => {
     const nav = ref.current;
-    if (!nav) return;
+    const line = nav?.querySelector<HTMLElement>(`.${styles.progress} i`);
+    if (!nav || !line) return;
     let last = "";
     let lastK = "";
 
     return scrollBus.subscribe((s) => {
+      // set on the line itself: a variable on the bar would restyle the whole bar every frame
       const v = s.progress.toFixed(4);
-      if (v !== last) nav.style.setProperty("--scroll", (last = v));
+      if (v !== last) line.style.transform = `scaleX(${(last = v)})`;
       // how far it has tightened: follows the scroll over the first stretch, eased
       const t = Math.min(1, Math.max(0, s.y / 420));
       const k = (t * t * (3 - 2 * t)).toFixed(4);
@@ -184,7 +186,7 @@ export default function SiteNav() {
           </button>
         </div>
 
-        <span className={styles.progress} aria-hidden="true" />
+        <span className={styles.progress} aria-hidden="true"><i /></span>
       </div>
 
       {/* small screens: the links, dropped down under the bar */}

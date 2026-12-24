@@ -2,8 +2,8 @@
 
 /* Scroll-in reveals for the parts of the landing page that don't animate themselves: the pinned scenes in
    How it works and Features as they arrive, the end of How it works (closing line, From paper to proof
-   table, button), the end of Features, the prototype section and the footer. Each block rises a little,
-   fades in and sharpens as it enters the screen, like the rest of the page; lists come in one by one.
+   table, button), the end of Features, the prototype section and the footer. Each block rises a little
+   and fades in as it enters the screen, like the rest of the page; lists come in one by one.
 
    It uses the browser's animation API rather than CSS classes, so it starts from each element's own
    resting position (the pinned scenes position things themselves) and leaves nothing behind when done.
@@ -52,7 +52,7 @@ export default function ScrollReveal() {
           io.unobserve(en.target);
           anims.get(en.target)?.play();
         }),
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0, rootMargin: "0px 0px -5% 0px" }
     );
 
     for (const g of GROUPS) {
@@ -62,11 +62,10 @@ export default function ScrollReveal() {
         if (r.top < window.innerHeight * 0.94 && r.bottom > 0) return; // already on screen: leave it be
         const cs = getComputedStyle(el);
         const rest = cs.transform === "none" ? "" : cs.transform;
-        const restFilter = cs.filter === "none" ? "" : cs.filter;
         const a = el.animate(
           [
-            { opacity: 0, transform: `translate3d(0, 26px, 0) ${rest}`, filter: `blur(6px) ${restFilter}` },
-            { opacity: cs.opacity, transform: rest || "none", filter: restFilter || "none" },
+            { opacity: 0, transform: `translate3d(0, 26px, 0) ${rest}` },
+            { opacity: cs.opacity, transform: rest || "none" },
           ],
           { duration: 1000, delay: (g.stagger ?? 0) * i * 1000, easing: EASE, fill: "backwards" }
         );

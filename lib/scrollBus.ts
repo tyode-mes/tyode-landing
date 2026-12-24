@@ -56,6 +56,9 @@ function createScrollBus() {
   // Touch & keyboard guards
   let isTouchActive = false;
 
+  // Visitors who ask for reduced motion
+  let calm: MediaQueryList | null = null;
+
   // Programmatic glide state (anchor links & stage buttons)
   let animActive = false;
   let animFrom = 0;
@@ -129,6 +132,7 @@ function createScrollBus() {
 
   const onWheel = (e: WheelEvent) => {
     if (e.ctrlKey) return; // keep browser pinch-to-zoom
+    if (calm?.matches) return; // reduced motion: the browser's own scrolling, no glide
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5 && Math.abs(e.deltaY) < 4) return;
     if (isInnerScrollable(e.target as HTMLElement | null, e.deltaY)) {
       // Something else is handling this wheel (an inner panel, or the hero's own pinned scrolling).
@@ -261,10 +265,10 @@ function createScrollBus() {
         animActive = false;
       }
     } else {
-      // One smooth ease towards the target: a short, soft glide for mouse notches (about 0.35s) and a
+      // One smooth ease towards the target: a long, soft glide for mouse notches (about 0.6s) and a
       // near-direct follow for touchpads, which already have their own momentum. Never faster than three
       // screens a second, so a hard flick becomes a quick sweep, not a jump. The hero uses the same feel.
-      const k = inputMode === "mouse" ? 12 : 20;
+      const k = inputMode === "mouse" ? 7.5 : 18;
       const step = (state.targetY - state.y) * (1 - Math.exp(-k * dt));
       const maxStep = state.vh * 3 * dt;
       state.y += clamp(step, -maxStep, maxStep);
@@ -303,6 +307,7 @@ function createScrollBus() {
   const ensureInit = () => {
     if (initialized || typeof window === "undefined") return;
     initialized = true;
+    calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     // Ensure CSS smooth scrolling never fights the JS inertia loop
     document.documentElement.style.scrollBehavior = "auto";
@@ -334,7 +339,7 @@ function createScrollBus() {
       typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY;
     const destY = clamp(rawY, 0, state.maxScroll);
 
-    if (opts?.immediate) {
+    if (opts?.immediate || calm?.matches) {
       animActive = false;
       state.y = chaseY = state.targetY = destY;
       state.velocity = 0;

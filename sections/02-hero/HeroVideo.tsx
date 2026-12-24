@@ -1392,7 +1392,7 @@ export default function HeroVideo({
         } else {
           // Ease towards the target, but never faster than ~3 screens a second, so a hard
           // flick turns into a quick, smooth sweep instead of a jump
-          const step = (wheelTarget - wheelY) * (1 - Math.exp(-dt * 14));
+          const step = (wheelTarget - wheelY) * (1 - Math.exp(-dt * 9));
           const maxStep = vh * 3 * dt;
           wheelY += clamp(step, -maxStep, maxStep);
           if (Math.abs(wheelTarget - wheelY) < 0.3 && now - lastWheel > 160) {
@@ -2134,7 +2134,7 @@ export default function HeroVideo({
 
         <div className={styles.overlay}>
           <div className={styles.topRow}>
-            <span className={styles.pill}>Trace · Check · Explain</span>
+            <span className={styles.pill}>Trace · Check · Explain · Respond</span>
           </div>
 
           {/* Under the band: a line, a few words on the system, and a rule marked with the
@@ -2151,8 +2151,8 @@ export default function HeroVideo({
             </h1>
             <p className={styles.body}>
               One traceability and defect intelligence system that gives every solid and
-              pneumatic tyre a Digital Passport, following it from compound batch to export
-              container without interrupting production.
+              pneumatic tyre a Digital Passport, and shows every machine live, so one press
+              brings the right team to a stoppage.
             </p>
             <div className={styles.layers} aria-hidden="true">
               <span className={styles.rule}>
